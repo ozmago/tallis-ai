@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+
+# lane trust (contract 7o): Delete everything empties the browser profile (sign-ins, history, anything the browser
+# kept). Root runs this as the supervisord program wipe-browser (autostart=false); the cell server starts it over its
+# supervisor socket only after the customer confirmed Delete everything (cell/server/your-data.mjs). It takes no input:
+# no argument, no environment and no file decides what it removes. Chromium is started again whatever happens.
+profile=/data/profile
+supervisor() {
+  supervisorctl --configuration /etc/supervisor/supervisord.conf "$@"
+}
+trap 'supervisor start chromium >/dev/null 2>&1 || true' EXIT
+
+supervisor stop chromium >/dev/null 2>&1 || true
+# Only supervisor's own word that it is down counts (as in rotate-vnc-credential).
+state=$(supervisor status chromium 2>/dev/null | awk 'NR == 1 { print $2 }') || true
+case "$state" in
+  STOPPED|EXITED|FATAL) ;;
+  *) printf 'chromium is not known to be stopped (%s)\n' "${state:-no answer}" >&2; exit 1 ;;
+esac
+
+if [ ! -d "$profile" ] || [ -L "$profile" ]; then
+  printf '%s\n' 'the browser profile is not a folder' >&2
+  exit 1
+fi
+# Never follows a link and never leaves the volume.
+find "$profile" -xdev -mindepth 1 -delete
+if [ -n "$(ls -A "$profile")" ]; then
+  printf '%s\n' 'the browser profile is not empty' >&2
+  exit 1
+fi
+chown chromium:chromium "$profile"
+chmod 0700 "$profile"
+supervisor start chromium >/dev/null 2>&1 || true
+# The cell's only proof that this run finished (supervisorctl's status does not say how a program exited). The file is
+# made new (noclobber: O_EXCL, so never through a link the cell's user put there) and left root's (no chown, which
+# would follow a link swapped in); the cell only checks that it is there, and removed it before the start.
+set -C
+printf 'ok\n' > /run/tallis/wipe-browser.ok

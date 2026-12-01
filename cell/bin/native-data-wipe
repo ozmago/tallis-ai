@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+test "$#" -eq 0
+umask 077
+exec /usr/local/bin/node /opt/tallis/cell/openclaw/export/maintenance.mjs wipe

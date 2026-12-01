@@ -1,0 +1,12 @@
+{
+  "name": "@tallis/broker",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tallis/contracts": "workspace:*",
+    "tldts": "7.4.15"
+  }
+}

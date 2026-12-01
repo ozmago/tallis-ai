@@ -1,0 +1,27 @@
+{
+  "name": "@tallis/agent",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@googleapis/calendar": "20.0.1",
+    "@googleapis/drive": "26.0.1",
+    "@modelcontextprotocol/sdk": "1.31.0",
+    "@mozilla/readability": "0.6.0",
+    "@tallis/broker": "workspace:*",
+    "@tallis/browser": "workspace:*",
+    "@tallis/contracts": "workspace:*",
+    "@tallis/phone": "workspace:*",
+    "entities": "8.1.0",
+    "google-auth-library": "11.1.0",
+    "ipaddr.js": "2.5.0",
+    "linkedom": "0.18.13",
+    "playwright-core": "1.64.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "typescript": "^7.0.2"
+  }
+}

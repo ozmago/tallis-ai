@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Tallis cell: passkeys off",
+  "version": "1.0",
+  "description": "In a cell's browser a passkey or security-key request fails at once (NotAllowedError), so the page shows its own way to sign in; no browser dialog waits for a key the cell does not have.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["reject.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    }
+  ]
+}

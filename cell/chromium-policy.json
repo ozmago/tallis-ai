@@ -1,0 +1,15 @@
+{
+  "URLBlocklist": ["file://*"],
+  "AutofillCreditCardEnabled": false,
+  "PasswordManagerEnabled": true,
+  "PasswordLeakDetectionEnabled": false,
+  "WebRtcIPHandling": "disable_non_proxied_udp",
+  "BrowserSignin": 0,
+  "SyncDisabled": true,
+  "ComponentUpdatesEnabled": false,
+  "MetricsReportingEnabled": false,
+  "BrowserNetworkTimeQueriesEnabled": false,
+  "SpellcheckEnabled": false,
+  "CommandLineFlagSecurityWarningsEnabled": false,
+  "AllowFileSelectionDialogs": false
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Tallis</title>
+  <link rel="icon" href="/assets/icon-192.png" data-no-record>
+  <meta name="color-scheme" content="light">
+  <!-- phone-swipe: Add to Home screen opens Tallis full screen, like an app. The same for every cell. data-no-record:
+       a session recording leaves these out, so a replay loads nothing. -->
+  <link rel="manifest" href="/manifest.webmanifest" data-no-record>
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" data-no-record>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tallis">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <!-- bug-install-banner-covers-chat: keeps Chrome's install banner off the chat from the first moment (install-early.js). -->
+  <script src="/assets/install-early.js" data-no-record></script>
+</head>
+<body>
+  <tallis-workspace></tallis-workspace>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

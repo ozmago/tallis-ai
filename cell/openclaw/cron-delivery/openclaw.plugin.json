@@ -1,0 +1,7 @@
+{
+  "id": "tallis-cron-delivery",
+  "name": "Tallis scheduled chat delivery",
+  "description": "Scheduled results return through the cell's creator-bound task observer.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+}

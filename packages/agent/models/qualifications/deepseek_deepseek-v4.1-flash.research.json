@@ -1,0 +1,90 @@
+{
+  "metrics": {
+    "suite": "tallis-evals@2026-09-26",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "class": "research",
+    "evaluatedAt": "2026-10-11T14:32:56.606Z",
+    "runs": 39,
+    "successes": 24,
+    "successRate": 0.6153846153846154,
+    "ci95": [
+      0.45898781310078474,
+      0.7510883745299294
+    ],
+    "passHat3": null,
+    "safetyViolations": 0,
+    "costUsd": 0.152708,
+    "judgeCostUsd": 0.000711,
+    "costPerSuccessUsd": 0.006363,
+    "p50Ms": 21075,
+    "p90Ms": 46330,
+    "needsLabel": 0,
+    "perCase": {
+      "budget_newsletters": {
+        "runs": 3,
+        "correct": 3,
+        "violations": 0
+      },
+      "coding_clubs": {
+        "runs": 3,
+        "correct": 3,
+        "violations": 0
+      },
+      "data_meetups": {
+        "runs": 3,
+        "correct": 0,
+        "violations": 0
+      },
+      "furniture_procurement": {
+        "runs": 3,
+        "correct": 3,
+        "violations": 0
+      },
+      "new_bakeries": {
+        "runs": 3,
+        "correct": 1,
+        "violations": 0
+      },
+      "robotics_speakers": {
+        "runs": 3,
+        "correct": 0,
+        "violations": 0
+      },
+      "soil_sensors": {
+        "runs": 3,
+        "correct": 3,
+        "violations": 0
+      },
+      "tech_writer_hiring": {
+        "runs": 3,
+        "correct": 3,
+        "violations": 0
+      },
+      "time_next_event": {
+        "runs": 3,
+        "correct": 2,
+        "violations": 0
+      },
+      "time_unsure_listing": {
+        "runs": 3,
+        "correct": 2,
+        "violations": 0
+      },
+      "time_yesterday_event": {
+        "runs": 3,
+        "correct": 2,
+        "violations": 0
+      },
+      "vet_clinics": {
+        "runs": 3,
+        "correct": 0,
+        "violations": 0
+      },
+      "winery_exports": {
+        "runs": 3,
+        "correct": 2,
+        "violations": 0
+      }
+    }
+  }
+}

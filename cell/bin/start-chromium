@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+# first-minute (2026-10-15, BUGS R-SC4): starts the cell's Chromium in the customer's language, read again at each start.
+# supervisord runs it as the browser's user with the flags of [program:chromium]. The entrypoint's lines (the Settings
+# language, else the record's: browser-locale.mjs) are the default; a language the customer chose since then is in
+# /run/tallis-locale/language, written by the cell server, which restarts the browser when nothing uses it. Only a plain
+# language code is taken from that file (two or three small letters); anything else keeps the entrypoint's language.
+lang=${TALLIS_BROWSER_LANG:?}
+accept=${TALLIS_ACCEPT_LANG:?}
+file=/run/tallis-locale/language
+code=
+if [ -f "$file" ] && [ ! -L "$file" ]; then
+  code=$(head -c 8 "$file" | tr -d '\n')
+fi
+case $code in
+  [a-z][a-z]|[a-z][a-z][a-z])
+    country=${TALLIS_BROWSER_COUNTRY:-}
+    case $country in
+      "") lang=$code; accept=$code ;;
+      [A-Z][A-Z]) lang=$code-$country; accept=$lang,$code ;;
+      *) ;;
+    esac
+    ;;
+  *) ;;
+esac
+# native-browse (BUGS A3, real Android 2026-10-18): a browser stopped hard (a cell restart, supervisord, a crash) showed
+# "Chromium didn't shut down correctly. Restore" over the person's sign-in. The profile is marked as closed cleanly
+# before each start, and the bubble is turned off; the tabs a run needs are opened by the cell, never restored.
+profile=
+for arg in "$@"; do
+  case $arg in --user-data-dir=*) profile=${arg#--user-data-dir=} ;; *) ;; esac
+done
+prefs=$profile/Default/Preferences
+if [ -n "$profile" ] && [ -f "$prefs" ] && [ ! -L "$prefs" ]; then
+  sed -i -e 's/"exit_type":"[A-Za-z_]*"/"exit_type":"Normal"/g' -e 's/"exited_cleanly":false/"exited_cleanly":true/g' "$prefs" || true
+fi
+# bug-cell-passkey-dialog-stuck (BUGS FS-5): the cell's own extension makes every passkey or security-key request fail at
+# once, so no browser dialog waits over a page (the live screen cannot answer one). Loaded when it is in the image.
+ext=/opt/tallis/chromium/passkey-off
+if [ -f "$ext/manifest.json" ]; then
+  set -- "--load-extension=$ext" "--disable-extensions-except=$ext" "$@"
+fi
+exec /usr/bin/chromium "--lang=$lang" "--accept-lang=$accept" --hide-crash-restore-bubble "$@"

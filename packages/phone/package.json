@@ -1,0 +1,17 @@
+{
+  "name": "@tallis/phone",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fixture": "./src/fixture/index.ts"
+  },
+  "dependencies": {
+    "@tallis/broker": "workspace:*",
+    "@tallis/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "tallis-native-data-export",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": { "@electric-sql/pglite": "0.4.3" }
+}

@@ -1,0 +1,9 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+  - "cell"
+  - "hosts/*"
+  - "qa"
+allowBuilds:
+  core-js: false
+  esbuild: false

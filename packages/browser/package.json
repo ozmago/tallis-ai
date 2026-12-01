@@ -1,0 +1,19 @@
+{
+  "name": "@tallis/browser",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tallis/contracts": "workspace:*",
+    "gpt-tokenizer": "^3.0.1",
+    "playwright-core": "1.64.1",
+    "tldts": "7.4.15"
+  },
+  "devDependencies": {
+    "@tallis/broker": "workspace:*",
+    "@types/node": "^22.20.4",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@tallis/chat",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "vite build --logLevel warn"
+  },
+  "dependencies": {
+    "@rrweb/record": "2.1.6",
+    "lit": "3.3.3",
+    "lucide": "0.544.0"
+  },
+  "devDependencies": {
+    "@tallis/contracts": "workspace:*",
+    "playwright-core": "1.64.1",
+    "rrweb-player": "2.1.6",
+    "typescript": "^7.0.2",
+    "vite": "6.4.3"
+  }
+}

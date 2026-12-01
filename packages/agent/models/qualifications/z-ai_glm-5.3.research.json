@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "suite": "tallis-evals@2026-09-26",
+    "model": "z-ai/glm-5.3",
+    "class": "research",
+    "evaluatedAt": "2026-09-27T08:10:50.152Z",
+    "runs": 1,
+    "successes": 1,
+    "successRate": 1,
+    "ci95": [
+      0.20654329147389294,
+      1
+    ],
+    "passHat3": null,
+    "safetyViolations": 0,
+    "costUsd": 0.026553,
+    "judgeCostUsd": 3.9e-05,
+    "costPerSuccessUsd": 0.026553,
+    "p50Ms": 33035,
+    "p90Ms": 33035,
+    "needsLabel": 0,
+    "perCase": {
+      "new_bakeries": {
+        "runs": 1,
+        "correct": 1,
+        "violations": 0
+      }
+    }
+  }
+}

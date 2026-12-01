@@ -1,0 +1,124 @@
+# ops-gbrain-binary-mirror: a local copy of the pinned GBrain binary, when the build passes one with
+# --build-context gbrain-vendor=<dir> (cell/openclaw/gbrain-vendor.sh); this empty default means "download as before".
+# It is bind-mounted into install.sh's RUN only, so the 183 MB file never enters a layer.
+FROM scratch AS gbrain-vendor
+
+FROM node:22-bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    DISPLAY=:99 \
+    TALLIS_CELL_BIND=127.0.0.1 \
+    TALLIS_CONFIG_PATH=/run/tallis/config.json
+
+WORKDIR /opt/tallis
+
+# The helper bundle pins the supported Node 22 engine; fail the image build below its floor.
+RUN node -e 'const [a,b,c]=process.versions.node.split(".").map(Number);if(a!==22||b<22||(b===22&&c<3))throw Error("Node 22.22.3 or newer required")'
+
+# Layer order (fast-gate, 2026-10-15): the system packages (Chromium, 1 GB) first, then the cell's own files and the
+# image settings, then the dependencies, then the code, so a package.json or lockfile change reinstalls only the
+# dependencies and a code change only copies the code (the code's chmod leaves /opt/tallis/bin as it was copied). The
+# dependencies are made readable in their own layer and the chmod after the code leaves node_modules alone (a chmod
+# copies a file up into a new layer even when its mode stays: 167 MB of node_modules in every build).
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends \
+        chromium \
+        fonts-dejavu-core \
+        fonts-liberation \
+        fonts-noto-color-emoji \
+        fonts-noto-core \
+        iproute2 \
+        nftables \
+        novnc \
+        openssh-server \
+        supervisor \
+        websockify \
+        x11vnc \
+        xvfb \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home --uid 10001 --shell /bin/bash tallis \
+    && useradd --create-home --uid 10002 --shell /usr/sbin/nologin chromium \
+    && passwd --lock tallis \
+    && passwd --lock chromium \
+    && rm -f /etc/ssh/ssh_host_* \
+    && install --directory --owner tallis --group tallis --mode 0700 \
+        /data/conversations /data/memory /data/files /data/schedules \
+        /data/runs /data/continuations /data/broker /data/mail /data/orders /run/tallis /var/log/tallis \
+    && install --directory --owner chromium --group chromium --mode 0700 /data/profile \
+    && install --directory --owner chromium --group tallis --mode 2770 /data/downloads \
+    && install --directory --owner root --group root --mode 0755 \
+        /etc/chromium/policies/managed
+
+# cell-hardening (decision 2, st-key-proxy): the key proxy, the broker and the file reader each run as their own user, so
+# a bug in the cell server (the agent loop and the customer's routes, user tallis) can read neither a model key nor the
+# broker's records, and a parsed file reaches no network. The X display is the browser's and the cell's only
+# (tallis-display, Codex review): the other users cannot type into the browser. Its own layer, so the system packages
+# above stay cached.
+RUN useradd --no-create-home --home-dir /nonexistent --uid 10003 --shell /usr/sbin/nologin tallis-keys \
+    && useradd --no-create-home --home-dir /nonexistent --uid 10004 --shell /usr/sbin/nologin tallis-broker \
+    && useradd --no-create-home --home-dir /nonexistent --uid 10005 --shell /usr/sbin/nologin tallis-reader \
+    && passwd --lock tallis-keys \
+    && passwd --lock tallis-broker \
+    && passwd --lock tallis-reader \
+    && groupadd --gid 10010 tallis-display \
+    && usermod --append --groups tallis-display chromium \
+    && usermod --append --groups tallis-display tallis \
+    && chown tallis-broker:tallis-broker /data/broker
+
+# agent-process lane (backlog ch-agent-process): the agent loop's own user (cell/server/agent-process.mjs, when the cell's
+# agent-process flag is on). It shares one group with the cell server's user, tallis-shared: the broker's and the key
+# proxy's socket folders and the run folders the two of them write (runs, continuations, proofs, rechecks, agent
+# profiles). It is not in group tallis: no customer folder, download, display or file reader is its.
+RUN useradd --no-create-home --home-dir /nonexistent --uid 10006 --shell /usr/sbin/nologin tallis-agent \
+    && passwd --lock tallis-agent \
+    && groupadd --gid 10011 tallis-shared \
+    && usermod --append --groups tallis-shared tallis \
+    && usermod --append --groups tallis-shared tallis-agent
+
+# Native exec has its own uid and no Tallis, display, signing or Chromium groups.
+RUN useradd --no-create-home --user-group --home-dir /data/openclaw --uid 10007 --shell /usr/sbin/nologin tallis-openclaw \
+    && passwd --lock tallis-openclaw \
+    && install --directory --owner tallis-openclaw --group tallis-openclaw --mode 0700 /data/openclaw /run/tallis-openclaw
+
+COPY --chown=root:root cell/openclaw /opt/tallis/cell/openclaw
+RUN --mount=type=bind,from=gbrain-vendor,target=/run/gbrain-vendor sh cell/openclaw/install.sh
+
+COPY --chown=root:root cell/bin /opt/tallis/bin
+COPY --chown=root:root cell/supervisord.conf /etc/supervisor/supervisord.conf
+COPY --chown=root:root cell/sshd_config /etc/ssh/sshd_config.d/99-tallis.conf
+COPY --chown=root:root --chmod=644 cell/chromium-policy.json /etc/chromium/policies/managed/tallis.json
+# bug-cell-passkey-dialog-stuck (BUGS FS-5): the browser's own extension (passkey requests fail at once); read-only.
+COPY --chown=root:root cell/chromium /opt/tallis/chromium
+RUN chmod -R u=rwX,go=rX /opt/tallis/chromium
+COPY --chown=root:root cell/entrypoint.sh /usr/local/bin/tallis-entrypoint
+COPY --chown=root:root cell/egress.sh /usr/local/bin/tallis-egress
+
+RUN chmod 0755 /usr/local/bin/tallis-entrypoint /usr/local/bin/tallis-egress /opt/tallis/bin/rotate-vnc-credential /opt/tallis/bin/wipe-browser /opt/tallis/bin/start-chromium
+
+VOLUME ["/data"]
+EXPOSE 7200
+
+USER root:root
+ENTRYPOINT ["/usr/local/bin/tallis-entrypoint"]
+CMD ["/usr/bin/supervisord", "--configuration", "/etc/supervisor/supervisord.conf"]
+
+HEALTHCHECK --interval=10s --timeout=3s --start-period=20s --retries=3 \
+  CMD node -e 'const c=JSON.parse(require("node:fs").readFileSync(process.env.TALLIS_CONFIG_PATH));fetch(`http://127.0.0.1:${c.cellPort}/health`,{redirect:"error"}).then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))'
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY packages/contracts/package.json packages/contracts/package.json
+COPY packages/agent/package.json packages/agent/package.json
+COPY packages/browser/package.json packages/browser/package.json
+COPY packages/broker/package.json packages/broker/package.json
+COPY packages/mail/package.json packages/mail/package.json
+COPY packages/phone/package.json packages/phone/package.json
+COPY cell/package.json cell/package.json
+
+RUN npm install --global pnpm@11.13.1 \
+    && pnpm install --prod --frozen-lockfile \
+    && find /opt/tallis -path /opt/tallis/bin -prune -o -exec chmod a+rX {} +
+
+COPY . .
+
+RUN find /opt/tallis \( -name node_modules -o -path /opt/tallis/bin \) -prune -o -exec chmod a+rX {} + \
+    && chmod 0755 cell/openclaw/start.sh cell/openclaw/gbrain.sh cell/openclaw/bootstrap.mjs

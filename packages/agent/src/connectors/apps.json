@@ -1,0 +1,12 @@
+{
+  "note": "mcp-client lane: the curated list of vendor-hosted MCP servers (data, not code). readTools: the tools Tallis runs without a card, and only when the server also marks them read-only; every other tool asks. Tool names checked against the vendor's public docs on 2026-10-14 (unverified until a live connect; an unknown name only ever asks).",
+  "apps": [
+    {
+      "id": "notion",
+      "name": "Notion",
+      "url": "https://mcp.notion.com/mcp",
+      "about": "pages, notes and databases",
+      "readTools": ["notion-search", "notion-fetch", "notion-get-comments", "notion-get-users", "notion-get-user", "notion-get-self", "notion-get-teams"]
+    }
+  ]
+}

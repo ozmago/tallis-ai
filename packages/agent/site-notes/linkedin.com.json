@@ -1,0 +1,9 @@
+{
+  "site": "linkedin.com",
+  "source": "the find lane (2026-09-25) and the live canary (docs/research/2026-09-24-linkedin-canary.md); moved out of the find-people skill by the files-edit lane (docs/research/2026-10-12-harness-audit.md P1)",
+  "people": {
+    "search": "https://www.linkedin.com/search/results/people/?keywords=<query>",
+    "link": "https://www.linkedin.com/in/<slug>/",
+    "skip": "slugs starting ACoA"
+  }
+}

@@ -1,0 +1,3427 @@
+{
+  "gbrainVersion": "0.48.5.0",
+  "pgliteVersion": "0.4.3",
+  "evidence": "Initialized pinned GBrain binary under UID 10007, no network, 2026-11-04. 67 public tables/views and 734 columns.",
+  "tables": {
+    "access_tokens": {
+      "disposition": "exclude",
+      "reason": "authentication or runtime configuration",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "token_hash",
+          "type": "text"
+        },
+        {
+          "name": "scopes",
+          "type": "_text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "last_used_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "revoked_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "permissions",
+          "type": "jsonb"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "budget_ledger": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "scope",
+          "type": "text"
+        },
+        {
+          "name": "resolver_id",
+          "type": "text"
+        },
+        {
+          "name": "local_date",
+          "type": "date"
+        },
+        {
+          "name": "reserved_usd",
+          "type": "numeric"
+        },
+        {
+          "name": "committed_usd",
+          "type": "numeric"
+        },
+        {
+          "name": "cap_usd",
+          "type": "numeric"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "budget_reservations": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "reservation_id",
+          "type": "text"
+        },
+        {
+          "name": "scope",
+          "type": "text"
+        },
+        {
+          "name": "resolver_id",
+          "type": "text"
+        },
+        {
+          "name": "local_date",
+          "type": "date"
+        },
+        {
+          "name": "estimate_usd",
+          "type": "numeric"
+        },
+        {
+          "name": "reserved_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "calibration_profiles": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "holder",
+          "type": "text"
+        },
+        {
+          "name": "wave_version",
+          "type": "text"
+        },
+        {
+          "name": "generated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "published",
+          "type": "bool"
+        },
+        {
+          "name": "total_resolved",
+          "type": "int4"
+        },
+        {
+          "name": "brier",
+          "type": "float4"
+        },
+        {
+          "name": "accuracy",
+          "type": "float4"
+        },
+        {
+          "name": "partial_rate",
+          "type": "float4"
+        },
+        {
+          "name": "grade_completion",
+          "type": "float4"
+        },
+        {
+          "name": "domain_scorecards",
+          "type": "jsonb"
+        },
+        {
+          "name": "pattern_statements",
+          "type": "_text"
+        },
+        {
+          "name": "voice_gate_passed",
+          "type": "bool"
+        },
+        {
+          "name": "voice_gate_attempts",
+          "type": "int2"
+        },
+        {
+          "name": "active_bias_tags",
+          "type": "_text"
+        },
+        {
+          "name": "model_id",
+          "type": "text"
+        },
+        {
+          "name": "cost_usd",
+          "type": "numeric"
+        },
+        {
+          "name": "judge_model_agreement",
+          "type": "float4"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "chat_usage_log": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "model",
+          "type": "text"
+        },
+        {
+          "name": "provider",
+          "type": "text"
+        },
+        {
+          "name": "phase",
+          "type": "text"
+        },
+        {
+          "name": "input_tokens",
+          "type": "int4"
+        },
+        {
+          "name": "output_tokens",
+          "type": "int4"
+        },
+        {
+          "name": "cache_read_tokens",
+          "type": "int4"
+        },
+        {
+          "name": "cache_write_tokens",
+          "type": "int4"
+        },
+        {
+          "name": "cost_usd",
+          "type": "float8"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "code_edges_chunk": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "from_chunk_id",
+          "type": "int4"
+        },
+        {
+          "name": "to_chunk_id",
+          "type": "int4"
+        },
+        {
+          "name": "from_symbol_qualified",
+          "type": "text"
+        },
+        {
+          "name": "to_symbol_qualified",
+          "type": "text"
+        },
+        {
+          "name": "edge_type",
+          "type": "text"
+        },
+        {
+          "name": "edge_metadata",
+          "type": "jsonb"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "code_edges_symbol": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "from_chunk_id",
+          "type": "int4"
+        },
+        {
+          "name": "from_symbol_qualified",
+          "type": "text"
+        },
+        {
+          "name": "to_symbol_qualified",
+          "type": "text"
+        },
+        {
+          "name": "edge_type",
+          "type": "text"
+        },
+        {
+          "name": "edge_metadata",
+          "type": "jsonb"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "code_traversal_cache": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "symbol_qualified",
+          "type": "text"
+        },
+        {
+          "name": "depth",
+          "type": "int4"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "response_json",
+          "type": "jsonb"
+        },
+        {
+          "name": "max_chunk_updated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "xmin_max",
+          "type": "int8"
+        },
+        {
+          "name": "cluster_generation",
+          "type": "int8"
+        },
+        {
+          "name": "computed_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "config": {
+      "disposition": "exclude",
+      "reason": "authentication or runtime configuration",
+      "columns": [
+        {
+          "name": "key",
+          "type": "text"
+        },
+        {
+          "name": "value",
+          "type": "text"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "content_chunks": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "page_id",
+          "type": "int4"
+        },
+        {
+          "name": "chunk_index",
+          "type": "int4"
+        },
+        {
+          "name": "chunk_text",
+          "type": "text"
+        },
+        {
+          "name": "chunk_source",
+          "type": "text"
+        },
+        {
+          "name": "embedding",
+          "type": "vector"
+        },
+        {
+          "name": "model",
+          "type": "text"
+        },
+        {
+          "name": "token_count",
+          "type": "int4"
+        },
+        {
+          "name": "embedded_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "embedded_text_hash",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "language",
+          "type": "text"
+        },
+        {
+          "name": "symbol_name",
+          "type": "text"
+        },
+        {
+          "name": "symbol_type",
+          "type": "text"
+        },
+        {
+          "name": "start_line",
+          "type": "int4"
+        },
+        {
+          "name": "end_line",
+          "type": "int4"
+        },
+        {
+          "name": "modality",
+          "type": "text"
+        },
+        {
+          "name": "embedding_image",
+          "type": "vector"
+        },
+        {
+          "name": "embedding_multimodal",
+          "type": "vector"
+        },
+        {
+          "name": "parent_symbol_path",
+          "type": "_text"
+        },
+        {
+          "name": "doc_comment",
+          "type": "text"
+        },
+        {
+          "name": "symbol_name_qualified",
+          "type": "text"
+        },
+        {
+          "name": "search_vector",
+          "type": "tsvector"
+        },
+        {
+          "name": "edges_backfilled_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {
+        "embedding": "derived search representation",
+        "embedding_image": "derived search representation",
+        "embedding_multimodal": "derived search representation",
+        "search_vector": "derived search representation"
+      }
+    },
+    "context_volunteer_events": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "slug",
+          "type": "text"
+        },
+        {
+          "name": "confidence",
+          "type": "float8"
+        },
+        {
+          "name": "match_arm",
+          "type": "text"
+        },
+        {
+          "name": "rationale",
+          "type": "text"
+        },
+        {
+          "name": "channel",
+          "type": "text"
+        },
+        {
+          "name": "session_id",
+          "type": "text"
+        },
+        {
+          "name": "turn",
+          "type": "int4"
+        },
+        {
+          "name": "volunteered_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "conversation_parser_llm_cache": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "content_sha256",
+          "type": "text"
+        },
+        {
+          "name": "model_id",
+          "type": "text"
+        },
+        {
+          "name": "call_shape",
+          "type": "text"
+        },
+        {
+          "name": "value_json",
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "dream_verdicts": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "file_path",
+          "type": "text"
+        },
+        {
+          "name": "content_hash",
+          "type": "text"
+        },
+        {
+          "name": "worth_processing",
+          "type": "bool"
+        },
+        {
+          "name": "reasons",
+          "type": "jsonb"
+        },
+        {
+          "name": "judged_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "score",
+          "type": "float8"
+        },
+        {
+          "name": "content_type",
+          "type": "text"
+        },
+        {
+          "name": "segments",
+          "type": "jsonb"
+        },
+        {
+          "name": "entities",
+          "type": "jsonb"
+        },
+        {
+          "name": "model",
+          "type": "text"
+        },
+        {
+          "name": "triage_version",
+          "type": "int4"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "drift_decisions": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "take_id",
+          "type": "int8"
+        },
+        {
+          "name": "page_id",
+          "type": "int4"
+        },
+        {
+          "name": "row_num",
+          "type": "int4"
+        },
+        {
+          "name": "recommended_weight",
+          "type": "float4"
+        },
+        {
+          "name": "reasoning",
+          "type": "text"
+        },
+        {
+          "name": "decided_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "applied_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "applied_by",
+          "type": "text"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "entity_identities": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "entity_id",
+          "type": "text"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "page_id",
+          "type": "int4"
+        },
+        {
+          "name": "confidence",
+          "type": "float8"
+        },
+        {
+          "name": "established_by",
+          "type": "text"
+        },
+        {
+          "name": "established_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "canonical",
+          "type": "bool"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "eval_candidates": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "tool_name",
+          "type": "text"
+        },
+        {
+          "name": "query",
+          "type": "text"
+        },
+        {
+          "name": "retrieved_slugs",
+          "type": "_text"
+        },
+        {
+          "name": "retrieved_chunk_ids",
+          "type": "_int4"
+        },
+        {
+          "name": "source_ids",
+          "type": "_text"
+        },
+        {
+          "name": "expand_enabled",
+          "type": "bool"
+        },
+        {
+          "name": "detail",
+          "type": "text"
+        },
+        {
+          "name": "detail_resolved",
+          "type": "text"
+        },
+        {
+          "name": "vector_enabled",
+          "type": "bool"
+        },
+        {
+          "name": "expansion_applied",
+          "type": "bool"
+        },
+        {
+          "name": "latency_ms",
+          "type": "int4"
+        },
+        {
+          "name": "remote",
+          "type": "bool"
+        },
+        {
+          "name": "job_id",
+          "type": "int4"
+        },
+        {
+          "name": "subagent_id",
+          "type": "int4"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "as_of_ts",
+          "type": "timestamptz"
+        },
+        {
+          "name": "salience_param",
+          "type": "text"
+        },
+        {
+          "name": "recency_param",
+          "type": "text"
+        },
+        {
+          "name": "salience_resolved",
+          "type": "text"
+        },
+        {
+          "name": "recency_resolved",
+          "type": "text"
+        },
+        {
+          "name": "salience_source",
+          "type": "text"
+        },
+        {
+          "name": "recency_source",
+          "type": "text"
+        },
+        {
+          "name": "embedding_column",
+          "type": "text"
+        },
+        {
+          "name": "schema_pack_per_source",
+          "type": "jsonb"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "eval_capture_failures": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "ts",
+          "type": "timestamptz"
+        },
+        {
+          "name": "reason",
+          "type": "text"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "eval_contradictions_cache": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "chunk_a_hash",
+          "type": "text"
+        },
+        {
+          "name": "chunk_b_hash",
+          "type": "text"
+        },
+        {
+          "name": "model_id",
+          "type": "text"
+        },
+        {
+          "name": "prompt_version",
+          "type": "text"
+        },
+        {
+          "name": "truncation_policy",
+          "type": "text"
+        },
+        {
+          "name": "verdict",
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "eval_contradictions_runs": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "text"
+        },
+        {
+          "name": "ran_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "schema_version",
+          "type": "int4"
+        },
+        {
+          "name": "judge_model",
+          "type": "text"
+        },
+        {
+          "name": "prompt_version",
+          "type": "text"
+        },
+        {
+          "name": "queries_evaluated",
+          "type": "int4"
+        },
+        {
+          "name": "queries_with_contradiction",
+          "type": "int4"
+        },
+        {
+          "name": "total_contradictions_flagged",
+          "type": "int4"
+        },
+        {
+          "name": "wilson_ci_lower",
+          "type": "float4"
+        },
+        {
+          "name": "wilson_ci_upper",
+          "type": "float4"
+        },
+        {
+          "name": "judge_errors_total",
+          "type": "int4"
+        },
+        {
+          "name": "cost_usd_total",
+          "type": "float4"
+        },
+        {
+          "name": "duration_ms",
+          "type": "int4"
+        },
+        {
+          "name": "source_tier_breakdown",
+          "type": "jsonb"
+        },
+        {
+          "name": "report_json",
+          "type": "jsonb"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "eval_takes_quality_runs": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "receipt_sha8_corpus",
+          "type": "text"
+        },
+        {
+          "name": "receipt_sha8_prompt",
+          "type": "text"
+        },
+        {
+          "name": "receipt_sha8_models",
+          "type": "text"
+        },
+        {
+          "name": "receipt_sha8_rubric",
+          "type": "text"
+        },
+        {
+          "name": "rubric_version",
+          "type": "text"
+        },
+        {
+          "name": "verdict",
+          "type": "text"
+        },
+        {
+          "name": "overall_score",
+          "type": "float4"
+        },
+        {
+          "name": "dim_scores",
+          "type": "jsonb"
+        },
+        {
+          "name": "cost_usd",
+          "type": "float4"
+        },
+        {
+          "name": "receipt_json",
+          "type": "jsonb"
+        },
+        {
+          "name": "receipt_disk_path",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "extract_atoms_transcript_state": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "file_path",
+          "type": "text"
+        },
+        {
+          "name": "content_hash",
+          "type": "text"
+        },
+        {
+          "name": "fail_count",
+          "type": "int4"
+        },
+        {
+          "name": "tombstoned",
+          "type": "bool"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "extract_rollup_7d": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "kind",
+          "type": "text"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "day",
+          "type": "date"
+        },
+        {
+          "name": "cost_usd",
+          "type": "float4"
+        },
+        {
+          "name": "halt_count",
+          "type": "int4"
+        },
+        {
+          "name": "eval_fail_count",
+          "type": "int4"
+        },
+        {
+          "name": "eval_pass_count",
+          "type": "int4"
+        },
+        {
+          "name": "round_completed_count",
+          "type": "int4"
+        },
+        {
+          "name": "rollup_write_failures",
+          "type": "int4"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "expected_limit_count",
+          "type": "int4"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "facts": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "entity_slug",
+          "type": "text"
+        },
+        {
+          "name": "fact",
+          "type": "text"
+        },
+        {
+          "name": "kind",
+          "type": "text"
+        },
+        {
+          "name": "visibility",
+          "type": "text"
+        },
+        {
+          "name": "notability",
+          "type": "text"
+        },
+        {
+          "name": "context",
+          "type": "text"
+        },
+        {
+          "name": "valid_from",
+          "type": "timestamptz"
+        },
+        {
+          "name": "valid_until",
+          "type": "timestamptz"
+        },
+        {
+          "name": "expired_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "superseded_by",
+          "type": "int8"
+        },
+        {
+          "name": "consolidated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "consolidated_into",
+          "type": "int8"
+        },
+        {
+          "name": "source",
+          "type": "text"
+        },
+        {
+          "name": "source_session",
+          "type": "text"
+        },
+        {
+          "name": "confidence",
+          "type": "float4"
+        },
+        {
+          "name": "embedding",
+          "type": "halfvec"
+        },
+        {
+          "name": "embedded_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "row_num",
+          "type": "int4"
+        },
+        {
+          "name": "source_markdown_slug",
+          "type": "text"
+        },
+        {
+          "name": "claim_metric",
+          "type": "text"
+        },
+        {
+          "name": "claim_value",
+          "type": "float8"
+        },
+        {
+          "name": "claim_unit",
+          "type": "text"
+        },
+        {
+          "name": "claim_period",
+          "type": "text"
+        },
+        {
+          "name": "event_type",
+          "type": "text"
+        },
+        {
+          "name": "dimension",
+          "type": "text"
+        },
+        {
+          "name": "value",
+          "type": "text"
+        },
+        {
+          "name": "value_hash",
+          "type": "text"
+        },
+        {
+          "name": "dim_status",
+          "type": "text"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "files": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "page_slug",
+          "type": "text"
+        },
+        {
+          "name": "page_id",
+          "type": "int4"
+        },
+        {
+          "name": "filename",
+          "type": "text"
+        },
+        {
+          "name": "storage_path",
+          "type": "text"
+        },
+        {
+          "name": "mime_type",
+          "type": "text"
+        },
+        {
+          "name": "size_bytes",
+          "type": "int8"
+        },
+        {
+          "name": "content_hash",
+          "type": "text"
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "gbrain_cycle_locks": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text"
+        },
+        {
+          "name": "holder_pid",
+          "type": "int4"
+        },
+        {
+          "name": "holder_host",
+          "type": "text"
+        },
+        {
+          "name": "acquired_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "ttl_expires_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "last_refreshed_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "ingest_log": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "source_type",
+          "type": "text"
+        },
+        {
+          "name": "source_ref",
+          "type": "text"
+        },
+        {
+          "name": "pages_updated",
+          "type": "jsonb"
+        },
+        {
+          "name": "summary",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "links": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "from_page_id",
+          "type": "int4"
+        },
+        {
+          "name": "to_page_id",
+          "type": "int4"
+        },
+        {
+          "name": "link_type",
+          "type": "text"
+        },
+        {
+          "name": "context",
+          "type": "text"
+        },
+        {
+          "name": "link_source",
+          "type": "text"
+        },
+        {
+          "name": "link_kind",
+          "type": "text"
+        },
+        {
+          "name": "origin_page_id",
+          "type": "int4"
+        },
+        {
+          "name": "origin_field",
+          "type": "text"
+        },
+        {
+          "name": "resolution_type",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "loop_suppressions": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "kind",
+          "type": "text"
+        },
+        {
+          "name": "value",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "mcp_request_log": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "token_name",
+          "type": "text"
+        },
+        {
+          "name": "agent_name",
+          "type": "text"
+        },
+        {
+          "name": "operation",
+          "type": "text"
+        },
+        {
+          "name": "latency_ms",
+          "type": "int4"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "params",
+          "type": "jsonb"
+        },
+        {
+          "name": "error_message",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "mcp_spend_log": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "client_id",
+          "type": "text"
+        },
+        {
+          "name": "token_name",
+          "type": "text"
+        },
+        {
+          "name": "operation",
+          "type": "text"
+        },
+        {
+          "name": "spend_cents",
+          "type": "numeric"
+        },
+        {
+          "name": "provider",
+          "type": "text"
+        },
+        {
+          "name": "model",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "mcp_spend_reservations": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "reservation_id",
+          "type": "uuid"
+        },
+        {
+          "name": "client_id",
+          "type": "text"
+        },
+        {
+          "name": "job_id",
+          "type": "int8"
+        },
+        {
+          "name": "estimated_cents",
+          "type": "numeric"
+        },
+        {
+          "name": "actual_cents",
+          "type": "numeric"
+        },
+        {
+          "name": "model",
+          "type": "text"
+        },
+        {
+          "name": "provider",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "settled_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "migration_impact_log": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "remediation_id",
+          "type": "text"
+        },
+        {
+          "name": "metric_name",
+          "type": "text"
+        },
+        {
+          "name": "metric_before",
+          "type": "numeric"
+        },
+        {
+          "name": "metric_after",
+          "type": "numeric"
+        },
+        {
+          "name": "job_id",
+          "type": "int8"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "brain_id",
+          "type": "text"
+        },
+        {
+          "name": "started_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "text"
+        },
+        {
+          "name": "applied_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "applied_by",
+          "type": "text"
+        },
+        {
+          "name": "details",
+          "type": "jsonb"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "minion_attachments": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "job_id",
+          "type": "int4"
+        },
+        {
+          "name": "filename",
+          "type": "text"
+        },
+        {
+          "name": "content_type",
+          "type": "text"
+        },
+        {
+          "name": "content",
+          "type": "bytea"
+        },
+        {
+          "name": "storage_uri",
+          "type": "text"
+        },
+        {
+          "name": "size_bytes",
+          "type": "int4"
+        },
+        {
+          "name": "sha256",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "minion_budget_log": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "job_id",
+          "type": "int8"
+        },
+        {
+          "name": "owner_id",
+          "type": "int8"
+        },
+        {
+          "name": "event_type",
+          "type": "text"
+        },
+        {
+          "name": "cents_delta",
+          "type": "int4"
+        },
+        {
+          "name": "turn_index",
+          "type": "int4"
+        },
+        {
+          "name": "model",
+          "type": "text"
+        },
+        {
+          "name": "occurred_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "minion_inbox": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "job_id",
+          "type": "int4"
+        },
+        {
+          "name": "sender",
+          "type": "text"
+        },
+        {
+          "name": "payload",
+          "type": "jsonb"
+        },
+        {
+          "name": "sent_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "read_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "minion_jobs": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "queue",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "priority",
+          "type": "int4"
+        },
+        {
+          "name": "data",
+          "type": "jsonb"
+        },
+        {
+          "name": "max_attempts",
+          "type": "int4"
+        },
+        {
+          "name": "attempts_made",
+          "type": "int4"
+        },
+        {
+          "name": "attempts_started",
+          "type": "int4"
+        },
+        {
+          "name": "backoff_type",
+          "type": "text"
+        },
+        {
+          "name": "backoff_delay",
+          "type": "int4"
+        },
+        {
+          "name": "backoff_jitter",
+          "type": "float4"
+        },
+        {
+          "name": "stalled_counter",
+          "type": "int4"
+        },
+        {
+          "name": "max_stalled",
+          "type": "int4"
+        },
+        {
+          "name": "lock_token",
+          "type": "text"
+        },
+        {
+          "name": "lock_until",
+          "type": "timestamptz"
+        },
+        {
+          "name": "delay_until",
+          "type": "timestamptz"
+        },
+        {
+          "name": "parent_job_id",
+          "type": "int4"
+        },
+        {
+          "name": "on_child_fail",
+          "type": "text"
+        },
+        {
+          "name": "tokens_input",
+          "type": "int4"
+        },
+        {
+          "name": "tokens_output",
+          "type": "int4"
+        },
+        {
+          "name": "tokens_cache_read",
+          "type": "int4"
+        },
+        {
+          "name": "depth",
+          "type": "int4"
+        },
+        {
+          "name": "max_children",
+          "type": "int4"
+        },
+        {
+          "name": "timeout_ms",
+          "type": "int4"
+        },
+        {
+          "name": "lock_duration_ms",
+          "type": "int4"
+        },
+        {
+          "name": "timeout_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "remove_on_complete",
+          "type": "bool"
+        },
+        {
+          "name": "remove_on_fail",
+          "type": "bool"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "text"
+        },
+        {
+          "name": "private_queue_owner_job_id",
+          "type": "int4"
+        },
+        {
+          "name": "private_queue_owner_token",
+          "type": "text"
+        },
+        {
+          "name": "private_queue_lease_until",
+          "type": "timestamptz"
+        },
+        {
+          "name": "result",
+          "type": "jsonb"
+        },
+        {
+          "name": "progress",
+          "type": "jsonb"
+        },
+        {
+          "name": "error_text",
+          "type": "text"
+        },
+        {
+          "name": "stacktrace",
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "started_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "finished_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "quiet_hours",
+          "type": "jsonb"
+        },
+        {
+          "name": "stagger_key",
+          "type": "text"
+        },
+        {
+          "name": "budget_remaining_cents",
+          "type": "int4"
+        },
+        {
+          "name": "budget_owner_job_id",
+          "type": "int8"
+        },
+        {
+          "name": "budget_root_owner_id",
+          "type": "int8"
+        }
+      ],
+      "omitColumns": {
+        "lock_token": "execution credential",
+        "private_queue_owner_token": "execution credential"
+      }
+    },
+    "minion_lease_pressure_log": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "job_id",
+          "type": "int8"
+        },
+        {
+          "name": "lease_key",
+          "type": "text"
+        },
+        {
+          "name": "active_at_bounce",
+          "type": "int4"
+        },
+        {
+          "name": "max_concurrent",
+          "type": "int4"
+        },
+        {
+          "name": "bounced_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "queue_name",
+          "type": "text"
+        },
+        {
+          "name": "job_name",
+          "type": "text"
+        },
+        {
+          "name": "model",
+          "type": "text"
+        },
+        {
+          "name": "provider",
+          "type": "text"
+        },
+        {
+          "name": "root_owner_id",
+          "type": "int8"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "minion_self_fix_log": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "parent_id",
+          "type": "int8"
+        },
+        {
+          "name": "child_id",
+          "type": "int8"
+        },
+        {
+          "name": "classifier_bucket",
+          "type": "text"
+        },
+        {
+          "name": "chain_depth",
+          "type": "int4"
+        },
+        {
+          "name": "policy_applied",
+          "type": "text"
+        },
+        {
+          "name": "outcome",
+          "type": "text"
+        },
+        {
+          "name": "occurred_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "oauth_clients": {
+      "disposition": "exclude",
+      "reason": "authentication or runtime configuration",
+      "columns": [
+        {
+          "name": "client_id",
+          "type": "text"
+        },
+        {
+          "name": "client_secret_hash",
+          "type": "text"
+        },
+        {
+          "name": "client_name",
+          "type": "text"
+        },
+        {
+          "name": "redirect_uris",
+          "type": "_text"
+        },
+        {
+          "name": "grant_types",
+          "type": "_text"
+        },
+        {
+          "name": "scope",
+          "type": "text"
+        },
+        {
+          "name": "token_endpoint_auth_method",
+          "type": "text"
+        },
+        {
+          "name": "client_id_issued_at",
+          "type": "int8"
+        },
+        {
+          "name": "client_secret_expires_at",
+          "type": "int8"
+        },
+        {
+          "name": "token_ttl",
+          "type": "int4"
+        },
+        {
+          "name": "deleted_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "federated_read",
+          "type": "_text"
+        },
+        {
+          "name": "budget_usd_per_day",
+          "type": "numeric"
+        },
+        {
+          "name": "bound_tools",
+          "type": "_text"
+        },
+        {
+          "name": "bound_source_id",
+          "type": "text"
+        },
+        {
+          "name": "bound_brain_id",
+          "type": "text"
+        },
+        {
+          "name": "bound_slug_prefixes",
+          "type": "_text"
+        },
+        {
+          "name": "bound_max_concurrent",
+          "type": "int4"
+        },
+        {
+          "name": "surface",
+          "type": "text"
+        },
+        {
+          "name": "surface_set_by",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "oauth_codes": {
+      "disposition": "exclude",
+      "reason": "authentication or runtime configuration",
+      "columns": [
+        {
+          "name": "code_hash",
+          "type": "text"
+        },
+        {
+          "name": "client_id",
+          "type": "text"
+        },
+        {
+          "name": "scopes",
+          "type": "_text"
+        },
+        {
+          "name": "code_challenge",
+          "type": "text"
+        },
+        {
+          "name": "code_challenge_method",
+          "type": "text"
+        },
+        {
+          "name": "redirect_uri",
+          "type": "text"
+        },
+        {
+          "name": "state",
+          "type": "text"
+        },
+        {
+          "name": "resource",
+          "type": "text"
+        },
+        {
+          "name": "expires_at",
+          "type": "int8"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "oauth_tokens": {
+      "disposition": "exclude",
+      "reason": "authentication or runtime configuration",
+      "columns": [
+        {
+          "name": "token_hash",
+          "type": "text"
+        },
+        {
+          "name": "token_type",
+          "type": "text"
+        },
+        {
+          "name": "client_id",
+          "type": "text"
+        },
+        {
+          "name": "scopes",
+          "type": "_text"
+        },
+        {
+          "name": "expires_at",
+          "type": "int8"
+        },
+        {
+          "name": "resource",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "op_checkpoint_paths": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "op",
+          "type": "text"
+        },
+        {
+          "name": "fingerprint",
+          "type": "text"
+        },
+        {
+          "name": "path",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "op_checkpoints": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "op",
+          "type": "text"
+        },
+        {
+          "name": "fingerprint",
+          "type": "text"
+        },
+        {
+          "name": "completed_keys",
+          "type": "jsonb"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "open_loops": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "dedup_key",
+          "type": "text"
+        },
+        {
+          "name": "loop_type",
+          "type": "text"
+        },
+        {
+          "name": "counterparty_slug",
+          "type": "text"
+        },
+        {
+          "name": "counterparty_email",
+          "type": "text"
+        },
+        {
+          "name": "summary",
+          "type": "text"
+        },
+        {
+          "name": "evidence",
+          "type": "jsonb"
+        },
+        {
+          "name": "thread_id",
+          "type": "text"
+        },
+        {
+          "name": "page_slug",
+          "type": "text"
+        },
+        {
+          "name": "due_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "detector",
+          "type": "text"
+        },
+        {
+          "name": "confidence",
+          "type": "float4"
+        },
+        {
+          "name": "fact_id",
+          "type": "int8"
+        },
+        {
+          "name": "opened_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "last_activity_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "closed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "closed_by",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "page_aliases": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "alias_norm",
+          "type": "text"
+        },
+        {
+          "name": "slug",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "page_generation_clock": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "value",
+          "type": "int8"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "page_links": {
+      "disposition": "exclude",
+      "reason": "compatibility view over exported links table",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "from_page_id",
+          "type": "int4"
+        },
+        {
+          "name": "to_page_id",
+          "type": "int4"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "page_versions": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "page_id",
+          "type": "int4"
+        },
+        {
+          "name": "compiled_truth",
+          "type": "text"
+        },
+        {
+          "name": "frontmatter",
+          "type": "jsonb"
+        },
+        {
+          "name": "snapshot_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "pages": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "slug",
+          "type": "text"
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "page_kind",
+          "type": "text"
+        },
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "compiled_truth",
+          "type": "text"
+        },
+        {
+          "name": "timeline",
+          "type": "text"
+        },
+        {
+          "name": "frontmatter",
+          "type": "jsonb"
+        },
+        {
+          "name": "content_hash",
+          "type": "text"
+        },
+        {
+          "name": "emotional_weight",
+          "type": "float4"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "deleted_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "effective_date",
+          "type": "timestamptz"
+        },
+        {
+          "name": "effective_date_source",
+          "type": "text"
+        },
+        {
+          "name": "import_filename",
+          "type": "text"
+        },
+        {
+          "name": "salience_touched_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "last_retrieved_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "links_extracted_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "contextual_retrieval_mode",
+          "type": "text"
+        },
+        {
+          "name": "corpus_generation",
+          "type": "text"
+        },
+        {
+          "name": "generation",
+          "type": "int8"
+        },
+        {
+          "name": "search_vector",
+          "type": "tsvector"
+        },
+        {
+          "name": "emotional_weight_recomputed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "chunker_version",
+          "type": "int2"
+        },
+        {
+          "name": "source_path",
+          "type": "text"
+        },
+        {
+          "name": "ingested_via",
+          "type": "text"
+        },
+        {
+          "name": "ingested_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "source_uri",
+          "type": "text"
+        },
+        {
+          "name": "source_kind",
+          "type": "text"
+        },
+        {
+          "name": "embedding_signature",
+          "type": "text"
+        }
+      ],
+      "omitColumns": {
+        "search_vector": "derived search representation",
+        "embedding_signature": "derived search representation"
+      }
+    },
+    "query_cache": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text"
+        },
+        {
+          "name": "query_text",
+          "type": "text"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "embedding",
+          "type": "halfvec"
+        },
+        {
+          "name": "results",
+          "type": "jsonb"
+        },
+        {
+          "name": "meta",
+          "type": "jsonb"
+        },
+        {
+          "name": "ttl_seconds",
+          "type": "int4"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "hit_count",
+          "type": "int4"
+        },
+        {
+          "name": "last_hit_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "knobs_hash",
+          "type": "text"
+        },
+        {
+          "name": "page_generations",
+          "type": "jsonb"
+        },
+        {
+          "name": "max_generation_at_store",
+          "type": "int8"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "raw_data": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "page_id",
+          "type": "int4"
+        },
+        {
+          "name": "source",
+          "type": "text"
+        },
+        {
+          "name": "data",
+          "type": "jsonb"
+        },
+        {
+          "name": "fetched_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "search_telemetry": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "date",
+          "type": "text"
+        },
+        {
+          "name": "mode",
+          "type": "text"
+        },
+        {
+          "name": "intent",
+          "type": "text"
+        },
+        {
+          "name": "count",
+          "type": "int4"
+        },
+        {
+          "name": "sum_results",
+          "type": "int4"
+        },
+        {
+          "name": "sum_tokens",
+          "type": "int4"
+        },
+        {
+          "name": "sum_budget_dropped",
+          "type": "int4"
+        },
+        {
+          "name": "cache_hit",
+          "type": "int4"
+        },
+        {
+          "name": "cache_miss",
+          "type": "int4"
+        },
+        {
+          "name": "first_seen",
+          "type": "timestamptz"
+        },
+        {
+          "name": "last_seen",
+          "type": "timestamptz"
+        },
+        {
+          "name": "sum_rank1_score",
+          "type": "float8"
+        },
+        {
+          "name": "count_rank1",
+          "type": "int4"
+        },
+        {
+          "name": "rank1_lt_solid",
+          "type": "int4"
+        },
+        {
+          "name": "rank1_solid",
+          "type": "int4"
+        },
+        {
+          "name": "rank1_high",
+          "type": "int4"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "session_context_state": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "client_id",
+          "type": "text"
+        },
+        {
+          "name": "session_id",
+          "type": "text"
+        },
+        {
+          "name": "standing_entities",
+          "type": "jsonb"
+        },
+        {
+          "name": "surfaced_slugs",
+          "type": "jsonb"
+        },
+        {
+          "name": "checkpoint_manifest",
+          "type": "jsonb"
+        },
+        {
+          "name": "last_wake_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "slug_aliases": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "alias_slug",
+          "type": "text"
+        },
+        {
+          "name": "canonical_slug",
+          "type": "text"
+        },
+        {
+          "name": "notes",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "sources": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "local_path",
+          "type": "text"
+        },
+        {
+          "name": "last_commit",
+          "type": "text"
+        },
+        {
+          "name": "last_sync_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "config",
+          "type": "jsonb"
+        },
+        {
+          "name": "archived",
+          "type": "bool"
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "archive_expires_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "contextual_retrieval_mode",
+          "type": "text"
+        },
+        {
+          "name": "trust_frontmatter_overrides",
+          "type": "bool"
+        },
+        {
+          "name": "newest_content_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "chunker_version",
+          "type": "text"
+        }
+      ],
+      "omitColumns": {
+        "config": "source configuration may contain credentials"
+      }
+    },
+    "subagent_messages": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "job_id",
+          "type": "int8"
+        },
+        {
+          "name": "message_idx",
+          "type": "int4"
+        },
+        {
+          "name": "role",
+          "type": "text"
+        },
+        {
+          "name": "content_blocks",
+          "type": "jsonb"
+        },
+        {
+          "name": "schema_version",
+          "type": "int4"
+        },
+        {
+          "name": "provider_id",
+          "type": "text"
+        },
+        {
+          "name": "tokens_in",
+          "type": "int4"
+        },
+        {
+          "name": "tokens_out",
+          "type": "int4"
+        },
+        {
+          "name": "tokens_cache_read",
+          "type": "int4"
+        },
+        {
+          "name": "tokens_cache_create",
+          "type": "int4"
+        },
+        {
+          "name": "model",
+          "type": "text"
+        },
+        {
+          "name": "ended_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "subagent_rate_leases": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "key",
+          "type": "text"
+        },
+        {
+          "name": "owner_job_id",
+          "type": "int8"
+        },
+        {
+          "name": "acquired_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "subagent_tool_executions": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "job_id",
+          "type": "int8"
+        },
+        {
+          "name": "message_idx",
+          "type": "int4"
+        },
+        {
+          "name": "tool_use_id",
+          "type": "text"
+        },
+        {
+          "name": "tool_name",
+          "type": "text"
+        },
+        {
+          "name": "input",
+          "type": "jsonb"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "output",
+          "type": "jsonb"
+        },
+        {
+          "name": "error",
+          "type": "text"
+        },
+        {
+          "name": "schema_version",
+          "type": "int4"
+        },
+        {
+          "name": "provider_id",
+          "type": "text"
+        },
+        {
+          "name": "ordinal",
+          "type": "int4"
+        },
+        {
+          "name": "gbrain_tool_use_id",
+          "type": "uuid"
+        },
+        {
+          "name": "started_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "ended_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "synthesis_evidence": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "synthesis_page_id",
+          "type": "int4"
+        },
+        {
+          "name": "take_page_id",
+          "type": "int4"
+        },
+        {
+          "name": "take_row_num",
+          "type": "int4"
+        },
+        {
+          "name": "citation_index",
+          "type": "int4"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "tags": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "page_id",
+          "type": "int4"
+        },
+        {
+          "name": "tag",
+          "type": "text"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "take_domain_assignments": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "take_id",
+          "type": "int8"
+        },
+        {
+          "name": "domain",
+          "type": "text"
+        },
+        {
+          "name": "pack",
+          "type": "text"
+        },
+        {
+          "name": "source",
+          "type": "text"
+        },
+        {
+          "name": "confidence",
+          "type": "float4"
+        },
+        {
+          "name": "assigned_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "take_grade_cache": {
+      "disposition": "exclude",
+      "reason": "derived cache, index or execution lock",
+      "columns": [
+        {
+          "name": "take_id",
+          "type": "int8"
+        },
+        {
+          "name": "prompt_version",
+          "type": "text"
+        },
+        {
+          "name": "judge_model_id",
+          "type": "text"
+        },
+        {
+          "name": "evidence_signature",
+          "type": "text"
+        },
+        {
+          "name": "wave_version",
+          "type": "text"
+        },
+        {
+          "name": "graded_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "verdict",
+          "type": "text"
+        },
+        {
+          "name": "confidence",
+          "type": "float4"
+        },
+        {
+          "name": "applied",
+          "type": "bool"
+        },
+        {
+          "name": "cost_usd",
+          "type": "numeric"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "take_nudge_log": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "take_id",
+          "type": "int8"
+        },
+        {
+          "name": "proposal_id",
+          "type": "int8"
+        },
+        {
+          "name": "nudge_pattern",
+          "type": "text"
+        },
+        {
+          "name": "fired_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "channel",
+          "type": "text"
+        },
+        {
+          "name": "wave_version",
+          "type": "text"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "take_proposals": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "page_slug",
+          "type": "text"
+        },
+        {
+          "name": "content_hash",
+          "type": "text"
+        },
+        {
+          "name": "prompt_version",
+          "type": "text"
+        },
+        {
+          "name": "wave_version",
+          "type": "text"
+        },
+        {
+          "name": "proposed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "proposal_run_id",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "claim_text",
+          "type": "text"
+        },
+        {
+          "name": "kind",
+          "type": "text"
+        },
+        {
+          "name": "holder",
+          "type": "text"
+        },
+        {
+          "name": "weight",
+          "type": "float4"
+        },
+        {
+          "name": "domain",
+          "type": "text"
+        },
+        {
+          "name": "dedup_against_fence_rows",
+          "type": "jsonb"
+        },
+        {
+          "name": "model_id",
+          "type": "text"
+        },
+        {
+          "name": "acted_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "acted_by",
+          "type": "text"
+        },
+        {
+          "name": "promoted_row_num",
+          "type": "int4"
+        },
+        {
+          "name": "predicted_brier",
+          "type": "float4"
+        },
+        {
+          "name": "predicted_brier_bucket_n",
+          "type": "int4"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "takes": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "page_id",
+          "type": "int4"
+        },
+        {
+          "name": "row_num",
+          "type": "int4"
+        },
+        {
+          "name": "claim",
+          "type": "text"
+        },
+        {
+          "name": "kind",
+          "type": "text"
+        },
+        {
+          "name": "holder",
+          "type": "text"
+        },
+        {
+          "name": "weight",
+          "type": "float4"
+        },
+        {
+          "name": "since_date",
+          "type": "text"
+        },
+        {
+          "name": "until_date",
+          "type": "text"
+        },
+        {
+          "name": "source",
+          "type": "text"
+        },
+        {
+          "name": "superseded_by",
+          "type": "int4"
+        },
+        {
+          "name": "active",
+          "type": "bool"
+        },
+        {
+          "name": "resolved_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "resolved_outcome",
+          "type": "bool"
+        },
+        {
+          "name": "resolved_value",
+          "type": "float4"
+        },
+        {
+          "name": "resolved_unit",
+          "type": "text"
+        },
+        {
+          "name": "resolved_source",
+          "type": "text"
+        },
+        {
+          "name": "resolved_by",
+          "type": "text"
+        },
+        {
+          "name": "embedded_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "resolved_quality",
+          "type": "text"
+        },
+        {
+          "name": "embedding",
+          "type": "vector"
+        }
+      ],
+      "omitColumns": {
+        "embedding": "derived search representation"
+      }
+    },
+    "think_ab_results": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "source_id",
+          "type": "text"
+        },
+        {
+          "name": "wave_version",
+          "type": "text"
+        },
+        {
+          "name": "ran_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "question",
+          "type": "text"
+        },
+        {
+          "name": "baseline_answer",
+          "type": "text"
+        },
+        {
+          "name": "with_calibration_answer",
+          "type": "text"
+        },
+        {
+          "name": "preferred",
+          "type": "text"
+        },
+        {
+          "name": "model_id",
+          "type": "text"
+        },
+        {
+          "name": "notes",
+          "type": "text"
+        }
+      ],
+      "omitColumns": {}
+    },
+    "timeline_entries": {
+      "disposition": "export",
+      "reason": "retained user records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4"
+        },
+        {
+          "name": "page_id",
+          "type": "int4"
+        },
+        {
+          "name": "date",
+          "type": "date"
+        },
+        {
+          "name": "source",
+          "type": "text"
+        },
+        {
+          "name": "summary",
+          "type": "text"
+        },
+        {
+          "name": "detail",
+          "type": "text"
+        },
+        {
+          "name": "event_page_id",
+          "type": "int4"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "omitColumns": {}
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="117" viewBox="0 4.296875 100 91.40625">
+  <title>Tallis character body</title>
+  <defs>
+    <radialGradient id="cream" cx="38%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset=".58" stop-color="#fff4e4"/>
+      <stop offset="1" stop-color="#dcc4a6"/>
+    </radialGradient>
+  </defs>
+  <path d="M50 22C73 22 89 47 88 67 87 86 73 94 50 94 27 94 13 85 13 67 13 47 27 22 50 22Z" fill="url(#cream)" stroke="#715641" stroke-width=".8" stroke-linejoin="round"/>
+</svg>

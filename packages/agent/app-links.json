@@ -1,0 +1,12 @@
+{
+  "about": "sc3 (decision 50: what one app needs is data, not code): the documented link that opens an app with a message filled in, read by packages/agent/src/hand-to-app.ts. base: the address before the recipient (a phone number's digits, an email address, or nothing); text: the query parameter that carries the message; subject: the one that carries a subject, when the app has one. Sources: docs/research/2026-10-16-whatsapp-instagram.md [W6]; RFC 6068 (mailto).",
+  "whatsapp": {
+    "base": "https://wa.me/",
+    "text": "text"
+  },
+  "mail": {
+    "base": "mailto:",
+    "text": "body",
+    "subject": "subject"
+  }
+}

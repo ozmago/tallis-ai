@@ -1,0 +1,28 @@
+{
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 100 100\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Tallis flat character mark without curl</title>\n  <!-- Original approved body and neutral eyes; curl removed for the 16 November review. No added feature. -->\n  <path fill=\"#FFF4E4\" stroke=\"#35271F\" stroke-width=\"3\" stroke-linejoin=\"round\" d=\"M50 22C73 22 89 47 88 67 87 86 73 94 50 94 27 94 13 85 13 67 13 47 27 22 50 22Z\"/>\n  <g fill=\"#35271F\">\n    <ellipse cx=\"43\" cy=\"51\" rx=\"3.2\" ry=\"5.3\" transform=\"rotate(-20 43 51)\"/>\n    <ellipse cx=\"64\" cy=\"47\" rx=\"2.8\" ry=\"5\" transform=\"rotate(-20 64 47)\"/>\n  </g>\n</svg>\n",
+  "mono": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 100 100\" color=\"#35271F\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Tallis one-color character mark without curl</title>\n  <!-- One foreground color; the neutral eyes are transparent knockouts, not a second ink. -->\n  <defs><mask id=\"eyes\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"100\" height=\"100\">\n    <rect width=\"100\" height=\"100\" fill=\"white\"/>\n    <ellipse cx=\"43\" cy=\"51\" rx=\"3.2\" ry=\"5.3\" transform=\"rotate(-20 43 51)\" fill=\"black\"/>\n    <ellipse cx=\"64\" cy=\"47\" rx=\"2.8\" ry=\"5\" transform=\"rotate(-20 64 47)\" fill=\"black\"/>\n  </mask></defs>\n  <g fill=\"currentColor\" mask=\"url(#eyes)\">\n    <path d=\"M50 22C73 22 89 47 88 67 87 86 73 94 50 94 27 94 13 85 13 67 13 47 27 22 50 22Z\"/>\n  </g>\n</svg>\n",
+  "body": "M50 22C73 22 89 47 88 67 87 86 73 94 50 94 27 94 13 85 13 67 13 47 27 22 50 22Z",
+  "curl": null,
+  "cream": "#FFF4E4",
+  "rust": "#A44629",
+  "ink": "#35271F",
+  "eyes": [
+    {
+      "cx": 43,
+      "cy": 51,
+      "rx": 3.2,
+      "ry": 5.3
+    },
+    {
+      "cx": 64,
+      "cy": 47,
+      "rx": 2.8,
+      "ry": 5
+    }
+  ],
+  "eyeRotation": -20,
+  "closedEyes": [
+    "M38 52q4-7 8 0",
+    "M60 48q4-7 8 0"
+  ]
+}

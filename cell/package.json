@@ -1,0 +1,16 @@
+{
+  "name": "@tallis/cell",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test openclaw/cron-delivery.test.mjs server/signing-key.test.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "playwright-core": "1.64.1",
+    "unpdf": "1.8.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.4.3"
+  }
+}
